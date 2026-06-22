@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Squishy.co — Build the world's squishiest empire</title>
+<meta name="description" content="Squishy.co — a cozy 3D isometric idle tycoon for Mobile & Roblox. Design squishies, run a satisfying factory, hire cute animal staff, ride viral trends." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FFC9DE; --candy:#FFE0F0; --coral:#FF8FA3; --mint:#BDF0D6;
+    --sky:#BFE6FF; --lav:#D9C7FF; --butter:#FFF3B0; --peach:#FFD9B8;
+    --cream:#FFF8F0; --ink:#6B6473; --gold:#FFE08A;
+    --shadow:0 10px 30px rgba(159,122,168,.18);
+    --shadow-sm:0 6px 16px rgba(159,122,168,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, var(--candy), transparent 60%),
+      radial-gradient(1000px 700px at -10% 10%, var(--sky), transparent 55%),
+      var(--cream);
+    line-height:1.6;overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Baloo 2',cursive}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  .pill{display:inline-block;padding:6px 16px;border-radius:999px;background:#fff;
+    box-shadow:var(--shadow-sm);font-family:'Quicksand';font-weight:700;font-size:.8rem;
+    letter-spacing:.4px;text-transform:uppercase;color:var(--coral)}
+
+  /* ---------- top nav ---------- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(255,248,240,.72);border-bottom:1px solid rgba(255,201,222,.5)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--coral)}
+  .navlinks a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:18px;font-size:.95rem;opacity:.8}
+  .navlinks a:hover{opacity:1;color:var(--coral)}
+  @media(max-width:720px){.navlinks{display:none}}
+
+  /* ---------- hero ---------- */
+  header{position:relative;text-align:center;padding:70px 0 40px}
+  .blob{position:absolute;border-radius:46% 54% 60% 40%/55% 48% 52% 45%;filter:blur(2px);opacity:.55;z-index:0}
+  header h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(120deg,var(--coral),#b58cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{font-family:'Baloo 2';font-size:clamp(1.1rem,3vw,1.6rem);color:var(--ink);margin-top:6px}
+  .sub{max-width:620px;margin:16px auto 0;font-size:1.05rem;opacity:.85}
+  .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:'Baloo 2';font-weight:700;font-size:1.05rem;border:none;cursor:pointer;
+    padding:14px 26px;border-radius:18px;text-decoration:none;color:#fff;
+    background:linear-gradient(135deg,var(--coral),#ff7aa0);box-shadow:0 8px 0 #e96f8c, var(--shadow);
+    transition:transform .08s ease, box-shadow .08s ease}
+  .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #e96f8c, var(--shadow)}
+  .btn.alt{background:linear-gradient(135deg,#fff,#fff);color:var(--ink);box-shadow:0 8px 0 #e7d8ef, var(--shadow)}
+  .btn.alt:active{box-shadow:0 3px 0 #e7d8ef, var(--shadow)}
+
+  .squishrow{margin:46px auto 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;max-width:760px;position:relative;z-index:2}
+  .squishy{font-size:3.1rem;cursor:pointer;user-select:none;background:#fff;width:88px;height:88px;
+    display:grid;place-items:center;border-radius:30px;box-shadow:var(--shadow);
+    animation:float 4s ease-in-out infinite;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
+  .squishy:nth-child(2){animation-delay:.4s}.squishy:nth-child(3){animation-delay:.8s}
+  .squishy:nth-child(4){animation-delay:1.2s}.squishy:nth-child(5){animation-delay:1.6s}
+  .squishy:nth-child(6){animation-delay:2s}
+  .squishy.squish{transform:scaleX(1.35) scaleY(.6) translateY(10px)}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  .hint{margin-top:14px;font-family:'Quicksand';font-weight:600;opacity:.6;font-size:.9rem}
+
+  /* ---------- sections ---------- */
+  section{padding:54px 0}
+  .center{text-align:center}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+  .lead{max-width:640px;margin:10px auto 0;opacity:.82}
+  .grid{display:grid;gap:18px;margin-top:34px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);
+    transition:transform .15s ease;border:2px solid transparent}
+  .card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--candy)}
+  .card .emoji{font-size:2.2rem}
+  .card h3{margin:10px 0 6px;font-size:1.2rem}
+  .card p{font-size:.95rem;opacity:.85}
+
+  /* loop */
+  .loop{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+  .step{background:#fff;border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:var(--shadow-sm);
+    font-family:'Quicksand';display:flex;align-items:center;gap:8px}
+  .arrow{align-self:center;color:var(--coral);font-weight:800;font-size:1.2rem}
+
+  /* factory line */
+  .line{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:30px;
+    background:linear-gradient(180deg,#fff,var(--candy));padding:26px;border-radius:24px;box-shadow:var(--shadow)}
+  .machine{background:#fff;border-radius:16px;padding:12px 14px;text-align:center;min-width:96px;box-shadow:var(--shadow-sm)}
+  .machine .e{font-size:1.8rem}.machine small{font-weight:700;font-size:.72rem;opacity:.8}
+  .belt{color:var(--coral);font-size:1.3rem;animation:slide 1.4s linear infinite}
+  @keyframes slide{0%{transform:translateX(-3px)}50%{transform:translateX(3px)}100%{transform:translateX(-3px)}}
+
+  /* rarity */
+  .rar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+  .tier{border-radius:16px;padding:14px 18px;font-family:'Baloo 2';font-weight:700;color:var(--ink);
+    box-shadow:var(--shadow-sm);min-width:120px;text-align:center}
+  .tier small{display:block;font-family:'Nunito';font-weight:700;opacity:.7;font-size:.78rem;margin-top:2px}
+
+  /* stat band */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:linear-gradient(135deg,#fff,var(--candy));border-radius:22px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{font-family:'Baloo 2';font-size:2rem;color:var(--coral);display:block}
+  .stat span{font-weight:700;font-size:.9rem;opacity:.8}
+
+  /* docs list */
+  .docs{columns:2;column-gap:18px;margin-top:24px}
+  @media(max-width:640px){.docs{columns:1}}
+  .docs a{display:block;background:#fff;border-radius:14px;padding:11px 16px;margin-bottom:12px;
+    text-decoration:none;color:var(--ink);font-weight:700;box-shadow:var(--shadow-sm);break-inside:avoid;
+    transition:transform .12s ease}
+  .docs a:hover{transform:translateX(6px);color:var(--coral)}
+  .docs a .n{color:var(--coral);font-family:'Baloo 2'}
+
+  footer{text-align:center;padding:50px 0 70px;color:var(--ink)}
+  footer .heart{color:var(--coral)}
+  .note{max-width:680px;margin:24px auto 0;background:#fff;border-radius:18px;padding:16px 20px;
+    box-shadow:var(--shadow-sm);font-size:.9rem;opacity:.92}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">🧁 Squishy<span>.co</span></a>
+    <div class="navlinks">
+      <a href="#loop">Loop</a>
+      <a href="#factory">Factory</a>
+      <a href="#collection">Squishies</a>
+      <a href="#systems">Systems</a>
+      <a href="#docs">Read the GDD</a>
+    </div>
+  </div>
+</nav>
+
+<a id="top"></a>
+<header>
+  <div class="blob" style="width:280px;height:280px;background:var(--lav);top:20px;left:-60px"></div>
+  <div class="blob" style="width:220px;height:220px;background:var(--mint);top:120px;right:-40px"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="pill">Cozy Idle Tycoon · Mobile &amp; Roblox</span>
+    <h1>Squishy.co</h1>
+    <p class="tag">Build the world's squishiest empire.</p>
+    <p class="sub">A cozy 3D isometric idle tycoon where you design adorable squishies, run a satisfying conveyor-belt factory, hire cute animal employees, and ride viral internet trends to global squish domination.</p>
+    <div class="cta">
+      <a class="btn" href="#docs">📖 Read the Game Design Doc</a>
+      <a class="btn alt" href="#loop">✨ See how it plays</a>
+    </div>
+
+    <div class="squishrow" id="squishrow" title="Squish me!">
+      <div class="squishy">🍞</div>
+      <div class="squishy">🍩</div>
+      <div class="squishy">🐸</div>
+      <div class="squishy">🐟</div>
+      <div class="squishy">🌌</div>
+      <div class="squishy">🧈</div>
+    </div>
+    <p class="hint">👆 tap a squishy — that's “The Squish”, our most shareable little moment</p>
+  </div>
+</header>
+
+<!-- STATS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>110</b><span>collectible squishies</span></div>
+      <div class="stat"><b>6</b><span>cute animal staff</span></div>
+      <div class="stat"><b>7</b><span>factory stages</span></div>
+      <div class="stat"><b>×3–10</b><span>viral trend sales</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOP -->
+<section id="loop">
+  <div class="wrap center">
+    <span class="pill">The Core Loop</span>
+    <h2>One more squish…</h2>
+    <p class="lead">A gentle, always-progressing loop you can play with one thumb — rewarding a 30-second check-in as much as a focused session.</p>
+    <div class="loop">
+      <div class="step">🎨 Design</div><span class="arrow">→</span>
+      <div class="step">🏭 Produce</div><span class="arrow">→</span>
+      <div class="step">📦 Ship</div><span class="arrow">→</span>
+      <div class="step">💰 Earn &amp; 📈 Followers</div><span class="arrow">→</span>
+      <div class="step">🧩 Unlock</div><span class="arrow">→</span>
+      <div class="step">🏢 Expand</div><span class="arrow">→</span>
+      <div class="step">🐾 Hire</div><span class="arrow">→</span>
+      <div class="step">🔥 Go Viral</div><span class="arrow">→</span>
+      <div class="step">🧠 Prestige</div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTORY -->
+<section id="factory" style="background:linear-gradient(180deg,transparent,rgba(189,240,214,.25),transparent)">
+  <div class="wrap center">
+    <span class="pill">The Factory</span>
+    <h2>Watch a squishy come to life</h2>
+    <p class="lead">A conveyor line of six machines. Your job: spot the glowing <b>bottleneck</b> and keep it balanced. Every step squashes, puffs, and goes <i>thunk</i>.</p>
+    <div class="line">
+      <div class="machine"><div class="e">🫧</div><small>Foam Mixer</small></div>
+      <span class="belt">➜</span>
+      <div class="machine"><div class="e">🔨</div><small>Shape Press</small></div>
+      <span class="belt">➜</span>
+      <div class="machine"><div class="e">🎨</div><small>Paint Station</small></div>
+      <span class="belt">➜</span>
+      <div class="machine"><div class="e">🌸</div><small>Scent Machine</small></div>
+      <span class="belt">➜</span>
+      <div class="machine"><div class="e">📦</div><small>Packaging</small></div>
+      <span class="belt">➜</span>
+      <div class="machine"><div class="e">🚚</div><small>Shipping Dock</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="wrap center">
+    <span class="pill">The Squishypedia</span>
+    <h2>Gotta squish 'em all</h2>
+    <p class="lead">110 squishies across six rarities — from comfy Bread to the holographic Cosmic Blobfish. Rarer = bigger sales, more Followers, and bragging rights.</p>
+    <div class="rar">
+      <div class="tier" style="background:#EAE6F0">Common<small>×1 · 🍞🍩🍓</small></div>
+      <div class="tier" style="background:var(--mint)">Uncommon<small>×2.5</small></div>
+      <div class="tier" style="background:var(--sky)">Rare<small>×6 · 🐟🧈🦭</small></div>
+      <div class="tier" style="background:var(--lav)">Epic<small>×15 · 🌌🐉🐳</small></div>
+      <div class="tier" style="background:var(--gold)">Legendary<small>×40 · 🦫✨</small></div>
+      <div class="tier" style="background:linear-gradient(120deg,#ffd1e8,#cfe6ff,#d9ffe6,#fff3b0)">Mythic<small>×120 · 🌈</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems" style="background:linear-gradient(180deg,transparent,rgba(217,199,255,.22),transparent)">
+  <div class="wrap center">
+    <span class="pill">The Systems</span>
+    <h2>Cute on top, deep underneath</h2>
+    <div class="grid g3">
+      <div class="card"><div class="emoji">🐾</div><h3>Adorable Employees</h3><p>Hamster, Frog, Otter, Panda, Fox &amp; Capybara walk the floor, emote, and boost your line — each with rolled traits like Lucky &amp; Trend Hunter.</p></div>
+      <div class="card"><div class="emoji">🔥</div><h3>Viral Trends</h3><p>A living Trend Radar mirrors real internet culture. Catch Blobfish Week or Oceancore Month for ×3–×10 sales spikes.</p></div>
+      <div class="card"><div class="emoji">🧠</div><h3>Prestige &amp; Squish Lab</h3><p>“Rebrand &amp; Go Viral” to earn Squish Knowledge and spend it on a permanent five-branch skill tree.</p></div>
+      <div class="card"><div class="emoji">😌</div><h3>Satisfying &amp; Cozy</h3><p>Squash-and-stretch on everything, ASMR foley, soft pastel lighting. Built to be filmed and shared.</p></div>
+      <div class="card"><div class="emoji">💖</div><h3>Ethical Monetization</h3><p>Gems buy time &amp; cuteness — never power. Followers &amp; prestige can't be bought. Generous offline earnings.</p></div>
+      <div class="card"><div class="emoji">📱</div><h3>Mobile &amp; Roblox</h3><p>One design, two editions: a premium Unity (URP) mobile app and a native Luau Roblox build.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section id="docs">
+  <div class="wrap center">
+    <span class="pill">The Full GDD</span>
+    <h2>Read every detail</h2>
+    <p class="lead">19 documents (~5,700 lines) anchored to a single canonical design bible.</p>
+    <div class="docs" style="text-align:left">
+      <a href="docs/00-design-bible.md"><span class="n">00</span> · Design Bible (Canon)</a>
+      <a href="docs/01-vision-and-overview.md"><span class="n">01</span> · Vision &amp; Overview</a>
+      <a href="docs/02-core-gameplay-loop.md"><span class="n">02</span> · Core Gameplay Loop</a>
+      <a href="docs/03-progression-and-stages.md"><span class="n">03</span> · Progression &amp; Stages</a>
+      <a href="docs/04-factory-system.md"><span class="n">04</span> · Factory System</a>
+      <a href="docs/05-squishy-collection.md"><span class="n">05</span> · Squishy Collection (110)</a>
+      <a href="docs/06-employee-system.md"><span class="n">06</span> · Employee System</a>
+      <a href="docs/07-viral-trend-system.md"><span class="n">07</span> · Viral Trend System</a>
+      <a href="docs/08-economy-and-balancing.md"><span class="n">08</span> · Economy &amp; Balancing</a>
+      <a href="docs/09-prestige-system.md"><span class="n">09</span> · Prestige System</a>
+      <a href="docs/10-art-direction.md"><span class="n">10</span> · Art Direction</a>
+      <a href="docs/11-ui-ux-design.md"><span class="n">11</span> · UI / UX Design</a>
+      <a href="docs/12-monetization.md"><span class="n">12</span> · Monetization</a>
+      <a href="docs/13-live-events-and-retention.md"><span class="n">13</span> · Live Events &amp; Retention</a>
+      <a href="docs/14-viral-social-features.md"><span class="n">14</span> · Viral &amp; Social Features</a>
+      <a href="docs/15-roblox-implementation.md"><span class="n">15</span> · Roblox Implementation</a>
+      <a href="docs/16-mobile-implementation.md"><span class="n">16</span> · Mobile Implementation</a>
+      <a href="docs/17-content-roadmap.md"><span class="n">17</span> · Content Roadmap</a>
+      <a href="docs/18-audio-design.md"><span class="n">18</span> · Audio Design</a>
+    </div>
+    <div class="note">⚠️ <b>Note:</b> the original concept reference images weren't accessible in the build environment, so the art target is specified precisely in <b>docs/10 · Art Direction</b> (exact palette, shapes, lighting) to match against them later.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="font-size:1.6rem">🧁 Squishy<span style="color:var(--coral)">.co</span></div>
+    <p style="margin-top:8px;opacity:.8">Build the world's squishiest empire.</p>
+    <p style="margin-top:14px;font-size:.85rem;opacity:.6">Game Design Document · made with <span class="heart">♥</span> and a lot of squish</p>
+  </div>
+</footer>
+
+<script>
+  // "The Squish" — tap to deform
+  document.querySelectorAll('.squishy').forEach(function(s){
+    s.addEventListener('pointerdown', function(){
+      s.classList.add('squish');
+      setTimeout(function(){ s.classList.remove('squish'); }, 220);
+    });
+  });
+</script>
+</body>
+</html>
